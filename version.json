@@ -1,1 +1,1 @@
-{"version":14,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v14/defective-materials.exe","sha256":"172debe0f3f47903f3f22cd0914e6a3b69edcfb7611fd86144c5371adbf221c6","note":"全屏点行切换不再跳屏;底下那行状态栏去掉了"}
+{"version":15,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v15/defective-materials.exe","sha256":"3554ba64561b4284b45e2ad66cb4de9cf948adaaa9fd72a968597f6ed7b5d170","note":"Excel导出图片格不写文件名只放图,全域居中;删掉导出CSV按钮;图片只留删除所选一个键"}
