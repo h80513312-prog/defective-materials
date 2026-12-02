@@ -1,1 +1,1 @@
-{"note":"v46: 窗口改小成1027x668(按用户黄框,之前v45量错了变大了);另含v44滚动条","sha256":"76be15b068a88ca2a335b1c4f24d2b2118f411c0e99936fceaa5b2dcfb564f85","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v46/defective-materials.exe","version":46}
+{"note":"v47: 查云库失败最多重试3次(之前1次不够,还会弹nil错);另含v46窗口改小","sha256":"a94ea7498e17a78c04276c96e6fd63fd1647218ee0f61acec1649307563fefbb","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v47/defective-materials.exe","version":47}
