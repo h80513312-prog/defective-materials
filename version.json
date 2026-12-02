@@ -1,1 +1,1 @@
-{"version":18,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v18/defective-materials.exe","sha256":"75bc0ba3be3852cf22abf6fda20aea64a3d023bd9a8050598626317bbb5238d2","note":"联想撤了换回普通输入框,随便打字不自动补全;提速:刷表点行取图压图都放后台,界面不卡"}
+{"version":19,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v19/defective-materials.exe","sha256":"ddc3aeef67b3f86e703cf1b9c6c248ee277d3fc41546e6dc074aa572eee82f35","note":"导出可改名(没写.xlsx自动补);全表默认细框线;图片在格里居中;数据行默认无底色,>=3也不标红"}
