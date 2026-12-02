@@ -1,1 +1,1 @@
-{"version":26,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v26/defective-materials.exe","sha256":"ab5671842182efb3684f178db417ccca4f975a285ef74f96e1ffc1430ba04196","note":"导出红底加回来:累计>=3整行浅红,跟软件里一样"}
+{"note":"v27: 复制修好了(点料号拷料号,不再拷成序号); 自动更新一定先弹窗问同意,不再一声不吭闪退重启; 上面更紧凑、表字号放大到11磅,表看得更松快","sha256":"323c1affcad945d994c268e65e3ef28260b5ee434c08e07006f1d19b204b4a76","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v27/defective-materials.exe","version":27}
