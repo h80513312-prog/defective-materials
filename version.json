@@ -1,1 +1,1 @@
-{"note":"v28: 右键复制单元格切越南语也显示越南语; 中文全中文、越语全越语(包括报错提醒和导出文件名); 大图加滚轮放大缩小(50%~400%,带还原按钮)","sha256":"7f8ea27c4695ba501df88ce2c4f20168d7fb009373bd7fdc38db5603c06f9871","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v28/defective-materials.exe","version":28}
+{"note":"v29: 拖图修好了,以前只认缩略图和文件名列表两个小地方,拖偏就接不到;现在整窗都能接,桌面照片拖到软件任何地方都挂上","sha256":"07e20d2bcab97eb2e1fe03ee31bb7d0853846f871ea93bfb0aa84a1388ff555f","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v29/defective-materials.exe","version":29}
