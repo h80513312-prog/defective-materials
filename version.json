@@ -1,1 +1,1 @@
-{"version":10,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v10/defective-materials.exe","sha256":"1fe1e809096431c7ee438b96e7ce4becccf1867d5e5c1bad2fce6209741b6710","note":"登录后自动更新到最新版,不用再手动点更新;修了手动更新点了没反应的bug;下载显示进度"}
+{"version":11,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v11/defective-materials.exe","sha256":"db5e378cc9bc968af69ba851ae08bbc6c25da4c6df817698892eecdc896aea1b","note":"料号等改回普通输入框,不再弹下拉框;改老记录不再强制SQE和图片;点表格空白区也能清空;修了点一下闪一下的问题"}
