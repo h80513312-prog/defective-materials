@@ -1,1 +1,1 @@
-{"version":12,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v12/defective-materials.exe","sha256":"56fe5c6a178ae8ee62e3dd3b59c74b888f161668737857917fd7bf7b98797723","note":"全屏不再拉坏界面,输入框固定大小;点表格列外边和提示文字也能清空;修了点大图看不到图的bug;默认窗口改大"}
+{"version":13,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v13/defective-materials.exe","sha256":"ed9d43f52d837964a38178c137bb5ec16afd590d4ae60bae8eed4761b00755d6","note":"顶栏加了还原窗口按钮,全屏缩不回来时点它就回到默认大小"}
