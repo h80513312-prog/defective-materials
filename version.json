@@ -1,1 +1,1 @@
-{"note":"v31: 大图加左键长按拖图,放大后按住左键拖着图走就能看细节,不用再去拖滚动条;滚轮缩放照常用","sha256":"5706075fd0762104bbbd8b73ac84eba273121c95a359f234dcd9c24cb31b01f0","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v31/defective-materials.exe","version":31}
+{"note":"v32: 修直接拉图——v17固定窗口时去掉了粗边框(WS_THICKFRAME),拖放就失效了;现在粗边框留着,只去最大化方块,窗口仍是1250x750定死的,桌面图片直接拉进来应该能用了","sha256":"198c9ad0cbea3aa5fa699361938bfd5d2e53f5ff056a8199990028ff0d26e7e7","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v32/defective-materials.exe","version":32}
