@@ -1,1 +1,1 @@
-{"note":"v29: 拖图修好了,以前只认缩略图和文件名列表两个小地方,拖偏就接不到;现在整窗都能接,桌面照片拖到软件任何地方都挂上","sha256":"07e20d2bcab97eb2e1fe03ee31bb7d0853846f871ea93bfb0aa84a1388ff555f","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v29/defective-materials.exe","version":29}
+{"note":"v30: 拖图彻底修好,以前只挂几个容器,拖到按钮输入框表格上还是接不到;现在软件里所有窗口都接,空白缩略图上也能直接拉图进来","sha256":"543175fcb76aa22503e02eae5b4f644b40b4e1f3a177ad69b86d8b3018b780ed","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v30/defective-materials.exe","version":30}
