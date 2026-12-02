@@ -1,1 +1,1 @@
-{"note":"新增SQE栏+不良图片栏：图片可拖放上传、点看大图，导出Excel嵌图片不乱码","sha256":"a42731f059e482df18506c2b48ef265a3bad72070998a09fc3e9c92bb2d3ebc9","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v8/defective-materials.exe","version":8}
+{"version":9,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v9/defective-materials.exe","sha256":"78a8a118fb43be723e2fc9af6691d152b8b44be0e52e0ded63fcd09a14f83d37","note":"SQE改固定下拉框(11人,必填)+图片可多张(必填):点空白处清空登记栏,Excel里多张图都嵌进格子"}
