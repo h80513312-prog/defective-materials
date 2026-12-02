@@ -1,1 +1,1 @@
-{"version":15,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v15/defective-materials.exe","sha256":"3554ba64561b4284b45e2ad66cb4de9cf948adaaa9fd72a968597f6ed7b5d170","note":"Excel导出图片格不写文件名只放图,全域居中;删掉导出CSV按钮;图片只留删除所选一个键"}
+{"version":16,"url":"https://github.com/h80513312-prog/defective-materials/releases/download/v16/defective-materials.exe","sha256":"629e28837d19061a9338fdc3e59181ab99e1a180c3ae71ec2d7a56192b16294b","note":"联想加回来了:料号等4栏打300就弹历史值,点一下填入,不抢输入;图片那行收紧,备注挪到单独一行"}
