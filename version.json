@@ -1,1 +1,1 @@
-{"note":"v35: 顶栏中间加“点击清空登记”按钮,点一下清空整个登记表单,下面点空白处清空容易误触;另含v33图片去重(同名文件只留一张)和v34大图左右键都能拖","sha256":"4eab995b2e387b6b9e63d98808abec6e82f2483a68c8339cfae203cd995cbab5","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v35/defective-materials.exe","version":35}
+{"note":"v39: 大图滚动条藏起来(只留滚轮缩放+左右键长按拖图看细节);另含v36空白处点到不清空、v37大图拖动重修、v38清空按钮加框线","sha256":"6f7cc577eab57fffae786ed7f315a0932cfd711a06f69e601f062144936bb88a","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v39/defective-materials.exe","version":39}
