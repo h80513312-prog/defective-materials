@@ -1,1 +1,1 @@
-{"note":"v27: 复制修好了(点料号拷料号,不再拷成序号); 自动更新一定先弹窗问同意,不再一声不吭闪退重启; 上面更紧凑、表字号放大到11磅,表看得更松快","sha256":"323c1affcad945d994c268e65e3ef28260b5ee434c08e07006f1d19b204b4a76","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v27/defective-materials.exe","version":27}
+{"note":"v28: 右键复制单元格切越南语也显示越南语; 中文全中文、越语全越语(包括报错提醒和导出文件名); 大图加滚轮放大缩小(50%~400%,带还原按钮)","sha256":"7f8ea27c4695ba501df88ce2c4f20168d7fb009373bd7fdc38db5603c06f9871","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v28/defective-materials.exe","version":28}
