@@ -1,1 +1,1 @@
-{"note":"v60: 云库操作加锁串行,修刷新时不吭声闪退(驱动并发撞坏致命崩溃)","sha256":"714c8fabe154769abd959b4b0d142f5c4553071b899027d72d1d2fda347791e5","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v60/defective-materials.exe","version":60}
+{"note":"v61: 修两个问题：(1) 云慢时连点两下保存，两行可能拿到同一个编号，改/删会动错行；(2) 点行后图片还没从云上加载完就点修改，会把云上的图弄丢，现在会先拦住等图加载完再改。","sha256":"cf7a02265f72d76705c34ebb83ead9ee7943b68288025aee28446c5e08b958a0","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v61/defective-materials.exe","version":61}
