@@ -48,6 +48,13 @@ jobs:
           Invoke-WebRequest -Uri $url -OutFile testbin/defective-materials.exe
           Get-Item testbin/defective-materials.exe | Select-Object Length, LastWriteTime
 
+      - name: Check cloud DB connectivity
+        shell: pwsh
+        run: |
+          $r = Test-NetConnection -ComputerName cuhxf3rrdk.g5.sqlite.cloud -Port 8860 -WarningAction SilentlyContinue
+          Write-Host "云数据库连通性: TcpTestSucceeded = $($r.TcpTestSucceeded), RemoteAddress = $($r.RemoteAddress), PingSucceeded = $($r.PingSucceeded)"
+          if (-not $r.TcpTestSucceeded) { Write-Host "注意: 连不上云数据库 8860 端口, 登录会失败, 报错会显示'用户名或密码不对', 但其实是网不通, 不是密码错" }
+
       - name: Run GUI smoke test
         env:
           PYTHONIOENCODING: utf-8
