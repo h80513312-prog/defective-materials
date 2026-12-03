@@ -1,1 +1,1 @@
-{"version": 63, "url": "https://github.com/h80513312-prog/defective-materials/releases/download/v63/defective-materials.exe", "sha256": "76989b60ea31c75f9c793176af9c0efb912c90cc1ca96d8795a0801dfb7b1e70", "note": "v63: v62 里失焦兜底是冗余的, 删掉, 只留禁输入法。正常登记只输料号, 打满3位就出横线、匹配SQE, 不用点别处。"}
+{"version": 64, "url": "https://github.com/h80513312-prog/defective-materials/releases/download/v64/defective-materials.exe", "sha256": "cbc1e1b6fa0d1d65aed20acc9aab7fa7a5a6f97a6f268ab25fe874ba30404aee", "note": "v64: (1) 料号框加按键松开兜底: 输数字时输入变化触发没反应就由松开按键再格式化一次, 横排和小键盘都一样; (2) 391 前三码改成徐会兵。"}
