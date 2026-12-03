@@ -1,0 +1,65 @@
+name: Windows GUI smoke test
+
+# 真 Windows 上跑 exe 的冒烟测试: 登录 + 料号三段输入 + SQE 匹配 + 截图。
+# 手动触发 (Actions 标签页 -> Run workflow), 可选版本号, 默认最新版。
+#
+# 重要: 正式版 exe 内置了云数据库地址, 没有本地模式开关, 所以这次测试会连
+# 真实云库, 但测试脚本全程只读 (登录校验 + 查表, 不点保存/删除), 不写任何数据。
+# 截图只裁主窗口上半部分 (登记表单区), 不含下面的数据表, 真实业务数据不会进 artifact。
+# workflow 和脚本里都没有 API key, 日志里也不会出现 key。
+# 要真正走本地 .db 做 CI, 需要软件加一个本地模式开关 (比如 config.json 里
+# local=true 时 openDB 走本地), 下个版本加上后再改这套测试。
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "要测的版本号 (latest = 最新版, 或填数字如 66)"
+        required: false
+        default: "latest"
+
+jobs:
+  gui-test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test deps
+        run: pip install pywinauto Pillow
+
+      - name: Download exe
+        shell: pwsh
+        run: |
+          $version = "${{ inputs.version }}"
+          if ($version -eq "latest" -or $version -eq "") {
+            $url = "https://github.com/h80513312-prog/defective-materials/releases/latest/download/defective-materials.exe"
+          } else {
+            $url = "https://github.com/h80513312-prog/defective-materials/releases/download/v$version/defective-materials.exe"
+          }
+          Write-Host "下载: $url"
+          New-Item -ItemType Directory -Force -Path testbin | Out-Null
+          Invoke-WebRequest -Uri $url -OutFile testbin/defective-materials.exe
+          Get-Item testbin/defective-materials.exe | Select-Object Length, LastWriteTime
+
+      - name: Run GUI smoke test
+        run: python .github/workflows/gui-smoke-test.py --exe testbin/defective-materials.exe --out screenshots
+
+      - name: Kill exe (always)
+        if: always()
+        shell: pwsh
+        run: Stop-Process -Name "defective-materials" -Force -ErrorAction SilentlyContinue
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gui-screenshots
+          path: screenshots
+          retention-days: 7
