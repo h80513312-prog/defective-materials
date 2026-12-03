@@ -1,1 +1,1 @@
-{"note":"v55: 切语言闪退修好(查表改回单条JOIN,后台刷表加panic兜底,不再静默闪退);标题栏切语言后保留版本号","sha256":"c5e6204b8637ebca6bb16b383ccea051a64c96dadb7a81d9f2fad49c08d3bab5","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v55/defective-materials.exe","version":55}
+{"note":"v56: 接连删除报错修好(删除/修改用带重试的云写操作,驱动一抖自动重连重试3次)","sha256":"2b03f8a350741b05fa03df6afcd5c3f5e4876ed3a8983f8e0152512159b7d85d","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v56/defective-materials.exe","version":56}
