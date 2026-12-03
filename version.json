@@ -1,1 +1,1 @@
-{"note":"v59: 300按陆玲君(用户确认),映射63条","sha256":"1ac4be4f9a2b608ee5f09ab5b6575837109df67dee72c9fe769f7630f46b9833","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v59/defective-materials.exe","version":59}
+{"note":"v60: 云库操作加锁串行,修刷新时不吭声闪退(驱动并发撞坏致命崩溃)","sha256":"714c8fabe154769abd959b4b0d142f5c4553071b899027d72d1d2fda347791e5","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v60/defective-materials.exe","version":60}
