@@ -1,1 +1,1 @@
-{"note":"v56: 接连删除报错修好(删除/修改用带重试的云写操作,驱动一抖自动重连重试3次)","sha256":"2b03f8a350741b05fa03df6afcd5c3f5e4876ed3a8983f8e0152512159b7d85d","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v56/defective-materials.exe","version":56}
+{"note":"v57: 管理员运行时也能从桌面拖图片(UIPI放行WM_DROPFILES/WM_COPYDATA)","sha256":"7070f561639449729d214f71d54f88f19ddaf76f8fbcaa692b9a64b641874842","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v57/defective-materials.exe","version":57}
