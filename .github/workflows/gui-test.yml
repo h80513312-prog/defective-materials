@@ -55,6 +55,13 @@ jobs:
           Write-Host "云数据库连通性: TcpTestSucceeded = $($r.TcpTestSucceeded), RemoteAddress = $($r.RemoteAddress), PingSucceeded = $($r.PingSucceeded)"
           if (-not $r.TcpTestSucceeded) { Write-Host "注意: 连不上云数据库 8860 端口, 登录会失败, 报错会显示'用户名或密码不对', 但其实是网不通, 不是密码错" }
 
+      - name: Check secret length (diagnostic, length only, never the value)
+        shell: pwsh
+        env:
+          CI_TEST_PASSWORD: ${{ secrets.ADMIN }}
+        run: |
+          Write-Host "ADMIN secret 长度: $($env:CI_TEST_PASSWORD.Length) (正确密码应为 4 位; 如果是 5 说明里面还是账号名 admin, 如果是 0 说明是空的)"
+
       - name: Run GUI smoke test
         env:
           PYTHONIOENCODING: utf-8
