@@ -27,6 +27,15 @@ from pathlib import Path
 from PIL import ImageGrab
 from pywinauto import Application, Desktop
 
+# Windows runner 上 Python 默认编码是 cp1252, log() 打中文会报 UnicodeEncodeError
+# 直接崩掉; 强制 stdout/stderr 用 UTF-8 (修复 run #1 的失败)。
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 LOGIN_TITLE = "登录窗口"
 MAIN_TITLE_RE = r"Defective Materials Registration System V1\.0 v\d+"  # 主窗口标题带版本号 (如 v66); 更新确认框标题是不带版本号的 appTitle, 不会误认
 APP_TITLE = "Defective Materials Registration System V1.0"
