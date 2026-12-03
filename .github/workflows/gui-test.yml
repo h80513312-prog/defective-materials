@@ -51,6 +51,8 @@ jobs:
       - name: Run GUI smoke test
         env:
           PYTHONIOENCODING: utf-8
+          CI_TEST_USER: admin
+          CI_TEST_PASSWORD: ${{ secrets.ADMIN }}
         run: python .github/workflows/gui-smoke-test.py --exe testbin/defective-materials.exe --out screenshots
 
       - name: Kill exe (always)
