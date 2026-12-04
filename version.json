@@ -1,1 +1,1 @@
-{"version": 67, "url": "https://github.com/h80513312-prog/defective-materials/releases/download/v67/defective-materials.exe", "sha256": "5ff7325754197cb16b56dfc741804f2226532233a1b796d9e564a5ccfa184ce5", "note": "v67: 料号倒数第二位可以是字母或数字 (如 300-01992-T0); 输小写字母自动变大写; 其他位还是只认数字。含 v66 全部内容。"}
+{"version": 68, "url": "https://github.com/h80513312-prog/defective-materials/releases/download/v68/defective-materials.exe", "sha256": "36dad1ceeff05f1acbb8815b2c1fb7ee542ce9dd0777151effc35ef18af1d2a8", "note": "v68: 料号前三码 344、350、356 自动匹配的 SQE 改成陈氏庆玄; 匹配后仍可手动改, 前缀不变不覆盖。含 v67 全部内容。"}
