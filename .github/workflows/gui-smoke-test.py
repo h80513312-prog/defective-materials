@@ -20,6 +20,7 @@ local=true 时 openDB 走本地), 下个版本加上后再改这套测试。
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -164,6 +165,9 @@ class SmokeTest:
             return False
         edits[0].set_edit_text(self.user)
         edits[1].set_edit_text(self.password)
+        # 只记长度, 不记值: 确认脚本拿到的是 4 位密码、5 位账号名
+        log(f"已填账号长度={len(self.user)}, 密码长度={len(self.password)}")
+        self.shot("01b-login-filled")
         login.child_window(title="确定", class_name="Button").click_input()
         log("已点 确定, 等主窗口")
 
@@ -264,8 +268,10 @@ def main():
     ap = argparse.ArgumentParser(description="不良品登记软件 Windows GUI 冒烟测试")
     ap.add_argument("--exe", required=True, help="defective-materials.exe 路径")
     ap.add_argument("--out", default="screenshots", help="截图输出目录")
-    ap.add_argument("--user", default="admin", help="登录账号")
-    ap.add_argument("--password", default="admin123", help="登录密码")
+    # 账号密码优先从环境变量读 (GitHub Secrets 传进来: 账号 admin, 密码是 ADMIN secret),
+    # 没设就用默认 admin/admin123。这样真实密码不会写进仓库、不会出现在日志里。
+    ap.add_argument("--user", default=os.environ.get("CI_TEST_USER", "admin"), help="登录账号")
+    ap.add_argument("--password", default=os.environ.get("CI_TEST_PASSWORD", "admin123"), help="登录密码")
     args = ap.parse_args()
 
     t = SmokeTest(args.exe, args.out, args.user, args.password)
