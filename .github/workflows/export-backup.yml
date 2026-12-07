@@ -1,0 +1,161 @@
+# 导出备份 (手动触发) — 不良品登记系统第二套预备方案
+#
+# 作用: 把 SQLite Cloud 云库里的全部数据导出来, 存成一个本地 SQLite .db 文件,
+# 万一哪天 SQLite Cloud 不能用了, 拿这个文件就能搬家 (直接喂给新库)。
+#
+# 触发方式: 只在 GitHub 仓库 Actions 页手动点 "Run workflow"。
+#   仓库 -> Actions -> "Export backup (manual)" -> Run workflow -> Run workflow。
+#   没有定时触发; 每周自动备份见操作手册 (往这个文件里加三行 schedule 就行)。
+#
+# 安全:
+# - 只读操作: 脚本里只有 SELECT, 不写库、不删数据、不改表结构。
+# - 钥匙 (SQLITECLOUD_APIKEY) 存在 GitHub Secret 里, 只在连接串里用一次,
+#   绝不打印到日志里, 也不写进导出的文件里。
+# - 导出的 .db 含有账号的加盐密码 (不是明文密码) 和全部业务数据,
+#   只在 Actions artifact 里存 90 天, 链接不要对外发。
+#
+# 导出文件 (artifact 里两个文件):
+# - defective-materials-YYYYMMDD-HHMM.db: 完整的 SQLite 库, 表结构跟软件
+#   db.go 里的一字不差 (records / users 两张表, 图片是 base64 的 JSON 文本)。
+#   任何 SQLite 工具 (DB Browser for SQLite) 都能直接打开验证;
+#   搬家到 sqld 时直接把这个文件放进 sqld 的数据目录就能用。
+# - defective-materials-YYYYMMDD-HHMM-manifest.json: 核对单, 记录数、用户数、
+#   图片张数、图片总字节数、文件大小、SHA256, 供导出后核对用。
+#
+# 提交位置: 仓库 .github/workflows/export-backup.yml (跟 keepalive.yml 同一个目录)。
+# 提交后不用改软件、不用发新版, 马上就能在 Actions 页手动触发。
+name: Export backup (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Export database to a portable .db file
+        env:
+          SQLITECLOUD_APIKEY: ${{ secrets.SQLITECLOUD_APIKEY }}
+        run: |
+          pip install sqlitecloud
+          python3 - <<'EOF'
+          import base64, hashlib, json, os, sqlite3, sys
+          from datetime import datetime, timezone
+
+          # --- 连云库 (只读; 钥匙只进连接串, 不打印) ---
+          import sqlitecloud
+          url = "sqlitecloud://cuhxf3rrdk.g5.sqlite.cloud:8860/defective-materials?apikey=" + os.environ["SQLITECLOUD_APIKEY"]
+          conn = sqlitecloud.connect(url)
+
+          # --- 先数数 (云端数, 导出后要对得上) ---
+          n_records = conn.execute("SELECT COUNT(*) FROM records").fetchone()[0]
+          n_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+          print(f"cloud counts: records={n_records} users={n_users}")
+
+          # --- 全量读出 (只有 SELECT, 不写库) ---
+          rec_rows = conn.execute(
+              "SELECT id, date, code, supplier, qty, desc, sqe, notes, image, image_name"
+              " FROM records ORDER BY id"
+          ).fetchall()
+          user_rows = conn.execute(
+              "SELECT username, salt, pass, role, created FROM users ORDER BY username"
+          ).fetchall()
+          conn.close()
+
+          # 读回来的行数必须跟 COUNT(*) 对得上, 对不上就报错退出 (不生成假备份)
+          if len(rec_rows) != n_records or len(user_rows) != n_users:
+              print(f"ERROR: fetched rows != COUNT: records {len(rec_rows)} vs {n_records},"
+                    f" users {len(user_rows)} vs {n_users}")
+              sys.exit(1)
+
+          # --- 图片核对数: 张数 (image_name 数组长度之和) 和总字节数 (base64 解码后) ---
+          n_images = 0
+          image_bytes = 0
+          for r in rec_rows:
+              names = r[9]
+              try:
+                  arr = json.loads(names) if names else []
+                  if isinstance(arr, list):
+                      n_images += len(arr)
+                  elif names:
+                      n_images += 1
+              except Exception:
+                  if names:
+                      n_images += 1
+              img = r[8]
+              if img:
+                  try:
+                      b64s = json.loads(img)
+                      if isinstance(b64s, list):
+                          for b in b64s:
+                              image_bytes += len(base64.b64decode(b))
+                      else:
+                          image_bytes += len(base64.b64decode(img))
+                  except Exception:
+                      image_bytes += len(base64.b64decode(img))
+          print(f"images: count={n_images} total_bytes={image_bytes}")
+
+          # --- 写成本地 .db (表结构跟桌面软件 db.go ensureSchema() 一字不差) ---
+          stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+          db_name = f"defective-materials-{stamp}.db"
+          manifest_name = f"defective-materials-{stamp}-manifest.json"
+          if os.path.exists(db_name):
+              os.remove(db_name)
+          db = sqlite3.connect(db_name)
+          db.execute("""CREATE TABLE records(
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              date TEXT NOT NULL, code TEXT NOT NULL, supplier TEXT NOT NULL,
+              qty INTEGER NOT NULL, desc TEXT NOT NULL, notes TEXT NOT NULL DEFAULT '',
+              sqe TEXT NOT NULL DEFAULT '', image TEXT NOT NULL DEFAULT '', image_name TEXT NOT NULL DEFAULT '')""")
+          db.execute("""CREATE TABLE users(
+              username TEXT PRIMARY KEY, salt TEXT NOT NULL, pass TEXT NOT NULL,
+              role TEXT NOT NULL, created TEXT NOT NULL)""")
+          db.executemany(
+              "INSERT INTO records(id, date, code, supplier, qty, desc, sqe, notes, image, image_name)"
+              " VALUES(?,?,?,?,?,?,?,?,?,?)", rec_rows)
+          db.executemany(
+              "INSERT INTO users(username, salt, pass, role, created) VALUES(?,?,?,?,?)", user_rows)
+          db.commit()
+
+          # --- 验本地 .db: 行数对得上 + 完整性检查通过, 否则报错退出 ---
+          chk_records = db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
+          chk_users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+          integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
+          db.close()
+          if chk_records != n_records or chk_users != n_users or integrity != "ok":
+              print(f"ERROR: local db check failed: records {chk_records} vs {n_records},"
+                    f" users {chk_users} vs {n_users}, integrity={integrity}")
+              sys.exit(1)
+
+          # --- 写核对单 (manifest) ---
+          with open(db_name, "rb") as f:
+              sha = hashlib.sha256(f.read()).hexdigest()
+          size = os.path.getsize(db_name)
+          manifest = {
+              "exported_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": "sqlitecloud my-awesome-project / defective-materials (read-only SELECT)",
+              "records": n_records,
+              "users": n_users,
+              "images": n_images,
+              "image_bytes": image_bytes,
+              "db_file": db_name,
+              "db_size_bytes": size,
+              "db_sha256": sha,
+              "integrity_check": integrity,
+          }
+          with open(manifest_name, "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+
+          print("==== EXPORT VERIFY ====")
+          print(f"records={n_records} users={n_users} images={n_images} image_bytes={image_bytes}")
+          print(f"db_file={db_name} db_size_bytes={size} sha256={sha} integrity={integrity}")
+          print("EXPORT OK")
+          EOF
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: defective-materials-backup
+          path: |
+            defective-materials-*.db
+            defective-materials-*-manifest.json
+          retention-days: 90
