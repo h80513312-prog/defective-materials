@@ -3,9 +3,9 @@
 # 作用: 把 SQLite Cloud 云库里的全部数据导出来, 存成一个本地 SQLite .db 文件,
 # 万一哪天 SQLite Cloud 不能用了, 拿这个文件就能搬家 (直接喂给新库)。
 #
-# 触发方式: 只在 GitHub 仓库 Actions 页手动点 "Run workflow"。
+# 触发方式: 手动点 "Run workflow" 随时导出; 外加每周日半夜自动跑一次
+#   (schedule 是 UTC 时间: 周六 17:00 UTC = 周日 00:00 河内时间)。
 #   仓库 -> Actions -> "Export backup (manual)" -> Run workflow -> Run workflow。
-#   没有定时触发; 每周自动备份见操作手册 (往这个文件里加三行 schedule 就行)。
 #
 # 安全:
 # - 只读操作: 脚本里只有 SELECT, 不写库、不删数据、不改表结构。
@@ -28,6 +28,8 @@ name: Export backup (manual)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 17 * * 6'
 
 jobs:
   export:
