@@ -16,11 +16,11 @@
 #
 # 导出文件 (artifact 里两个文件):
 # - defective-materials-YYYYMMDD-HHMM.db: 完整的 SQLite 库, 表结构跟软件
-#   db.go 里的一字不差 (records / users / audit_log 三张表, 图片是 base64 的 JSON 文本)。
+#   db.go 里的一字不差 (records / users 两张表, 图片是 base64 的 JSON 文本)。
 #   任何 SQLite 工具 (DB Browser for SQLite) 都能直接打开验证;
 #   搬家到 sqld 时直接把这个文件放进 sqld 的数据目录就能用。
 # - defective-materials-YYYYMMDD-HHMM-manifest.json: 核对单, 记录数、用户数、
-#   审计日志条数、图片张数、图片总字节数、文件大小、SHA256, 供导出后核对用。
+#   图片张数、图片总字节数、文件大小、SHA256, 供导出后核对用。
 #
 # 提交位置: 仓库 .github/workflows/export-backup.yml (跟 keepalive.yml 同一个目录)。
 # 提交后不用改软件、不用发新版, 马上就能在 Actions 页手动触发。
@@ -52,10 +52,7 @@ jobs:
           # --- 先数数 (云端数, 导出后要对得上) ---
           n_records = conn.execute("SELECT COUNT(*) FROM records").fetchone()[0]
           n_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-          # audit_log 是 v75 新加的表: v75 还没装上之前云库里没有这张表, 先判有没有, 没有就按 0 条处理, 备份不能因为这个失败
-          has_audit = conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='audit_log'").fetchone()[0] > 0
-          n_audit = conn.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0] if has_audit else 0
-          print(f"cloud counts: records={n_records} users={n_users} audit_log={n_audit}")
+          print(f"cloud counts: records={n_records} users={n_users}")
 
           # --- 全量读出 (只有 SELECT, 不写库) ---
           rec_rows = conn.execute(
@@ -65,16 +62,12 @@ jobs:
           user_rows = conn.execute(
               "SELECT username, salt, pass, role, created FROM users ORDER BY username"
           ).fetchall()
-          audit_rows = conn.execute(
-              "SELECT id, action, record_id, date, code, supplier, qty, desc, notes, sqe, username, ts"
-              " FROM audit_log ORDER BY id"
-          ).fetchall() if has_audit else []
           conn.close()
 
           # 读回来的行数必须跟 COUNT(*) 对得上, 对不上就报错退出 (不生成假备份)
-          if len(rec_rows) != n_records or len(user_rows) != n_users or len(audit_rows) != n_audit:
+          if len(rec_rows) != n_records or len(user_rows) != n_users:
               print(f"ERROR: fetched rows != COUNT: records {len(rec_rows)} vs {n_records},"
-                    f" users {len(user_rows)} vs {n_users}, audit_log {len(audit_rows)} vs {n_audit}")
+                    f" users {len(user_rows)} vs {n_users}")
               sys.exit(1)
 
           # --- 图片核对数: 张数 (image_name 数组长度之和) 和总字节数 (base64 解码后) ---
@@ -119,31 +112,21 @@ jobs:
           db.execute("""CREATE TABLE users(
               username TEXT PRIMARY KEY, salt TEXT NOT NULL, pass TEXT NOT NULL,
               role TEXT NOT NULL, created TEXT NOT NULL)""")
-          db.execute("""CREATE TABLE audit_log(
-              id INTEGER PRIMARY KEY AUTOINCREMENT,
-              action TEXT NOT NULL, record_id INTEGER NOT NULL,
-              date TEXT NOT NULL, code TEXT NOT NULL, supplier TEXT NOT NULL,
-              qty INTEGER NOT NULL, desc TEXT NOT NULL, notes TEXT NOT NULL DEFAULT '',
-              sqe TEXT NOT NULL DEFAULT '', username TEXT NOT NULL, ts TEXT NOT NULL)""")
           db.executemany(
               "INSERT INTO records(id, date, code, supplier, qty, desc, sqe, notes, image, image_name)"
               " VALUES(?,?,?,?,?,?,?,?,?,?)", rec_rows)
           db.executemany(
               "INSERT INTO users(username, salt, pass, role, created) VALUES(?,?,?,?,?)", user_rows)
-          db.executemany(
-              "INSERT INTO audit_log(id, action, record_id, date, code, supplier, qty, desc, notes, sqe, username, ts)"
-              " VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", audit_rows)
           db.commit()
 
           # --- 验本地 .db: 行数对得上 + 完整性检查通过, 否则报错退出 ---
           chk_records = db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
           chk_users = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-          chk_audit = db.execute("SELECT COUNT(*) FROM audit_log").fetchone()[0]
           integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
           db.close()
-          if chk_records != n_records or chk_users != n_users or chk_audit != n_audit or integrity != "ok":
+          if chk_records != n_records or chk_users != n_users or integrity != "ok":
               print(f"ERROR: local db check failed: records {chk_records} vs {n_records},"
-                    f" users {chk_users} vs {n_users}, audit_log {chk_audit} vs {n_audit}, integrity={integrity}")
+                    f" users {chk_users} vs {n_users}, integrity={integrity}")
               sys.exit(1)
 
           # --- 写核对单 (manifest) ---
@@ -155,7 +138,6 @@ jobs:
               "source": "sqlitecloud my-awesome-project / defective-materials (read-only SELECT)",
               "records": n_records,
               "users": n_users,
-              "audit_log": n_audit,
               "images": n_images,
               "image_bytes": image_bytes,
               "db_file": db_name,
@@ -167,7 +149,7 @@ jobs:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
 
           print("==== EXPORT VERIFY ====")
-          print(f"records={n_records} users={n_users} audit_log={n_audit} images={n_images} image_bytes={image_bytes}")
+          print(f"records={n_records} users={n_users} images={n_images} image_bytes={image_bytes}")
           print(f"db_file={db_name} db_size_bytes={size} sha256={sha} integrity={integrity}")
           print("EXPORT OK")
           EOF
