@@ -1,1 +1,1 @@
-{"note":"v78: 数据库从 SQLite Cloud 搬到 Turso (新加坡), 不再有 12 小时暂停; 令牌加密嵌在软件里, config 不用动, 直接在线升级。含 v77 全部内容。","sha256":"6d90e5bd25b1c20557d1f6af4ec736f5d3116fc37594f13a8bdf22914ab2dd06","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v78/defective-materials.exe","version":78}
+{"note":"v79: SQE 姓名全部加密, 名单和映射加密嵌在软件里, 无明文姓名。config 不用动, 直接在线升级。含 v78 全部内容。","sha256":"c95ba6d4b7ac29848b868f8f5f5257f4cde93ec59aba71fc1cc54b6df1cbcc2e","url":"https://github.com/h80513312-prog/defective-materials/releases/download/v79/defective-materials.exe","version":79}
